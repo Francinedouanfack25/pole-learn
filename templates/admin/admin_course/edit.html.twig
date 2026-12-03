@@ -1,0 +1,81 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier une formation — Pole Learn{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-3xl">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-4xl">
+                Modifier la formation
+            </h1>
+
+            <a href="{{ path('app_admin_courses') }}" class="btn btn-ghost">
+                ← Retour aux formations
+            </a>
+        </div>
+
+        <div class="card border border-base-300 bg-base-100">
+            <div class="card-body">
+                {% if course.image %}
+                    <div class="mb-6">
+                        <p class="mb-3 font-semibold">Image actuelle</p>
+
+                        <img
+                            src="{{ asset('images/courses/' ~ course.image) }}"
+                            alt="{{ course.name }}"
+                            class="max-h-48 rounded-box object-cover"
+                        >
+                    </div>
+                {% endif %}
+
+                {% if course.program %}
+                    <a
+                        href="{{ asset('files/programs/' ~ course.program) }}"
+                        class="link mb-6"
+                        download
+                    >
+                        Télécharger le programme actuel
+                    </a>
+                {% endif %}
+
+                <p class="mb-6 text-sm">
+                    Pour conserver l’image et le PDF actuels,
+                    laisse leurs champs de fichier vides.
+                </p>
+
+                {{ form_start(form) }}
+
+
+                {{ form_errors(form) }}
+
+                <div class="space-y-5">
+                    {{ form_row(form.name) }}
+                    {{ form_row(form.smallDescription) }}
+                    {{ form_row(form.fullDescription) }}
+                    {{ form_row(form.duration) }}
+                    {{ form_row(form.price) }}
+                    {{ form_row(form.category) }}
+                    {{ form_row(form.level) }}
+                    {{ form_row(form.imageFile) }}
+                    {{ form_row(form.programFile) }}
+                    {{ form_row(form.isPublished) }}
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer les modifications
+                    </button>
+
+                    <a
+                        href="{{ path('app_admin_courses') }}"
+                        class="btn btn-outline"
+                    >
+                        Annuler
+                    </a>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

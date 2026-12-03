@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact — Pole Learn{% endblock %}
+
+{% block body %}
+    <main>
+        <section class="bg-base-200 px-6 py-14">
+            <div class="mx-auto max-w-7xl">
+                <p class="text-sm font-semibold uppercase tracking-widest">
+                    On t’écoute
+                </p>
+
+                <h1 class="mt-4 text-4xl md:text-5xl">
+                    Tout commence par un échange.
+                </h1>
+
+                <p class="mt-6 max-w-2xl text-lg">
+                    Une question sur nos formations ?
+                    Écris à l’équipe Pole Learn.
+                </p>
+            </div>
+        </section>
+
+        <section class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-2">
+            <div>
+                <h2 class="text-3xl">Trouvons ton prochain mouvement.</h2>
+
+                <p class="mt-6 max-w-md">
+                    Tu hésites entre plusieurs formations ou tu souhaites
+                    connaître les prérequis ? Notre équipe peut te renseigner.
+                </p>
+
+                <div class="card mt-8 bg-accent text-accent-content">
+                    <div class="card-body">
+                        <h3 class="card-title">Déjà membre ?</h3>
+                        <p>
+                            Utilise l’adresse e-mail de ton compte
+                            pour faciliter le suivi de ta demande.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border border-base-300 bg-white">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl">
+                        Envoyer un message
+                    </h2>
+
+                    {% for message in app.flashes('contact_success') %}
+                        <div role="status" class="alert alert-success mt-4">
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+
+                    {{ form_start(form, {'attr': {'class': 'mt-4 space-y-5'}}) }}
+
+                        {{ form_errors(form) }}
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            {{ form_row(form.firstName) }}
+                            {{ form_row(form.lastName) }}
+                        </div>
+
+                        {{ form_row(form.email) }}
+                        {{ form_row(form.recipient) }}
+                        {{ form_row(form.subject) }}
+                        {{ form_row(form.message) }}
+
+                        <button type="submit" class="btn btn-primary">
+                            Envoyer mon message →
+                        </button>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% if pageCount > 1 %}
+    <nav
+        aria-label="Pagination"
+        class="flex flex-wrap items-center justify-center gap-2"
+    >
+        {% if previous is defined %}
+            <a
+                href="{{ path(route, knp_pagination_query(query, previous, options)) }}"
+                class="btn btn-outline"
+                rel="prev"
+            >
+                ← Précédente
+            </a>
+        {% endif %}
+
+        {% for page in pagesInRange %}
+            {% if page == current %}
+                <span class="btn btn-primary" aria-current="page">
+                    {{ page }}
+                </span>
+            {% else %}
+                <a
+                    href="{{ path(route, knp_pagination_query(query, page, options)) }}"
+                    class="btn btn-outline"
+                    aria-label="Page {{ page }}"
+                >
+                    {{ page }}
+                </a>
+            {% endif %}
+        {% endfor %}
+
+        {% if next is defined %}
+            <a
+                href="{{ path(route, knp_pagination_query(query, next, options)) }}"
+                class="btn btn-outline"
+                rel="next"
+            >
+                Suivante →
+            </a>
+        {% endif %}
+    </nav>
+{% endif %}

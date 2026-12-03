@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@source "../../vendor/symfony/twig-bridge/Resources/views/Form/daisyui_5_layout.html.twig";
+@plugin "daisyui" {
+    themes: false;
+}
+
+@plugin "daisyui/theme" {
+    name: "polelearn";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #FAF7F2;
+    --color-base-200: #EFE4E2;
+    --color-base-300: #DCCFCC;
+    --color-base-content: #382632;
+
+    --color-primary: #382632;
+    --color-primary-content: #FAF7F2;
+
+    --color-secondary: #EFE4E2;
+    --color-secondary-content: #382632;
+
+    --color-accent: #D9ED9B;
+    --color-accent-content: #283414;
+
+    --color-neutral: #382632;
+    --color-neutral-content: #FAF7F2;
+
+    --color-info: #DCECF4;
+    --color-info-content: #153D53;
+    --color-success: #D9ED9B;
+    --color-success-content: #283414;
+    --color-warning: #F5DFA6;
+    --color-warning-content: #503A10;
+    --color-error: #B4233C;
+    --color-error-content: #FFFFFF;
+
+    --radius-selector: 0.5rem;
+    --radius-field: 2rem;
+    --radius-box: 1rem;
+
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+}

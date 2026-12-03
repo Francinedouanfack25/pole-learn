@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — Pole Learn{% endblock %}
+
+{% block body %}
+    <main class="mx-auto max-w-xl px-6 py-16">
+        <p class="text-sm font-semibold uppercase tracking-widest">
+            Rejoins Pole Learn
+        </p>
+
+        <h1 class="mt-4 text-4xl">Ton prochain mouvement commence ici.</h1>
+
+        <div class="card mt-8 border border-base-300 bg-white">
+            <div class="card-body">
+                {{ form_errors(registrationForm) }}
+
+                {{ form_start(registrationForm) }}
+                    {{ form_widget(registrationForm) }}
+
+                    <button type="submit" class="btn btn-primary mt-6 w-full">
+                        Créer mon compte →
+                    </button>
+                {{ form_end(registrationForm) }}
+
+                <p class="mt-6 text-sm">
+                    Déjà membre ?
+                    <a href="{{ path('app_login') }}" class="link">
+                        Se connecter
+                    </a>
+                </p>
+            </div>
+        </div>
+    </main>
+{% endblock %}

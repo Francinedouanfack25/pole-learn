@@ -1,0 +1,53 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvelle formation — Pole Learn{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-3xl">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-4xl">
+                Nouvelle formation
+            </h1>
+
+            <a href="{{ path('app_admin_courses') }}" class="btn btn-ghost">
+                ← Retour aux formations
+            </a>
+        </div>
+
+        <div class="card border border-base-300 bg-base-100">
+            <div class="card-body">
+                {{ form_start(form) }}
+
+                    {{ form_errors(form) }}
+
+                    <div class="space-y-5">
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.smallDescription) }}
+                        {{ form_row(form.fullDescription) }}
+                        {{ form_row(form.duration) }}
+                        {{ form_row(form.price) }}
+                        {{ form_row(form.category) }}
+                        {{ form_row(form.level) }}
+                        {{ form_row(form.imageFile) }}
+                        {{ form_row(form.programFile) }}
+                        {{ form_row(form.isPublished) }}
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <button type="submit" class="btn btn-primary">
+                            Créer la formation
+                        </button>
+
+                        <a
+                            href="{{ path('app_admin_courses') }}"
+                            class="btn btn-outline"
+                        >
+                            Annuler
+                        </a>
+                    </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

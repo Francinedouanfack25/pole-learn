@@ -1,0 +1,70 @@
+<header class="border-b border-base-300 bg-base-100">
+    <nav aria-label="Navigation principale" class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-5 md:flex-row">
+        <a href="{{ path('app_home') }}" class="brand text-3xl tracking-tight"><span>Pole Learn</span></a>
+        <ul class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+            <li>
+                <a href="{{ path('app_home') }}" class="rounded-sm hover:underline underline-offset-8">Accueil</a>
+            </li>
+            <li>
+                <a href="{{ path('app_courses') }}" class="rounded-sm hover:underline underline-offset-8">Formations</a>
+            </li>
+            <li>
+                <a href="{{ path('app_news') }}" class="rounded-sm hover:underline underline-offset-8">Actualités</a>
+            </li>
+            <li>
+                <a href="{{ path('app_contact') }}" class=" rounded-sm hover:underline-offset-8">Contact</a>
+            </li>
+        </ul>
+        {% if app.user %}
+            <details class="dropdown dropdown-end">
+                <summary class="btn btn-primary gap-3">
+                    {% if app.user.imageName %}
+                        <img
+                            src="{{ asset('images/avatars/' ~ app.user.imageName) }}"
+                            alt=""
+                            class="size-8 rounded-full object-cover"
+                        >
+                    {% else %}
+                        <span class="inline-flex size-8 items-center justify-center rounded-full bg-accent text-sm text-accent-content">
+                            {{ app.user.firstName|first|upper }}{{ app.user.lastName|first|upper }}
+                        </span>
+                    {% endif %}
+
+                    <span>Bonjour {{ app.user.firstName }}</span>
+                </summary>
+
+                <ul class="dropdown-content menu z-50 mt-3 w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+                    <li class="menu-title">
+                        {{ app.user.firstName }} {{ app.user.lastName }}
+                    </li>
+                    <li>
+                        <a href="{{ path('app_profile') }}">
+                            Mon profil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_courses') }}">
+                            Explorer les formations
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ logout_path() }}">
+                            Se déconnecter
+                        </a>
+                    </li>
+                </ul>
+            </details>
+        {% else %}
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="{{ path('app_login') }}" class="btn btn-outline btn-primary">
+                    Se connecter
+                </a>
+
+                <a href="{{ path('app_register') }}" class="btn btn-primary">
+                    S’inscrire
+                </a>
+            </div>
+        {% endif %}
+    </nav>
+</header>

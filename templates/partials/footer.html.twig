@@ -1,0 +1,23 @@
+<footer class="bg-neutral text-neutral-content">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid gap-8 md:grid-cols-2">
+            <div>
+                <a href="{{ path('app_home') }}" class="brand text-3xl">Pole Learn</a>
+                <p class="mt-4 max-w-sm">
+                    Le mouvement t'appartient. Apprends, explore et progresse à ton rythme.
+                </p>
+            </div>
+            <nav aria-label="Navigation du pied de page">
+                <p class="md-4 text-sm font-semibold uppercase tracking-widest">Explorer</p>
+                <ul class="flex flex-wrap gap-5 text-sm">
+                    <li> <a href="{{ path('app_home') }}" class="hover:underline"></a>Accueil</li>
+                    <li> <a class="hover:underline" href="{{ path('app_courses') }}">Formations</a></li>
+                    <li> <a class="hover:underline" href="{{ path('app_news') }}">Actualités</a></li>
+                    <li><a class="hover:underline" href="{{ path('app_contact') }}"></a>Contact</li>
+                   
+                </ul>
+            </nav>
+        </div>
+        <p class="mt-10 border-t border-neutral-content/20 pt-6 text-sm"> © {{ 'now'|date('Y') }} Pole Learn. Tous droits réservés.</p>
+    </div>
+</footer>

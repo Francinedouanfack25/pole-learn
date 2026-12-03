@@ -1,0 +1,218 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.name }} — Pole Learn{% endblock %}
+
+{% block body %}
+    <main class="mx-auto max-w-7xl px-6 py-12">
+        <a href="{{ path('app_courses') }}" class="link link-hover">
+            ← Retour aux formations
+        </a>
+
+        <p class="mt-8 text-sm font-semibold uppercase tracking-widest">
+            {{ course.category.name }}
+        </p>
+
+        <h1 class="mt-4 text-4xl md:text-5xl">
+            {{ course.name }}
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg">
+            {{ course.smallDescription }}
+        </p>
+        {% if ratingStats.total > 0 %}
+            <p class="mt-5 font-semibold">
+                {{ ratingStats.average|number_format(1, ',', ' ') }}/5
+                <span class="font-normal">
+                    · {{ ratingStats.total }} avis
+                </span>
+            </p>
+        {% else %}
+            <p class="mt-5 text-sm">Cette formation n’a pas encore de note.</p>
+        {% endif %}
+
+        {# Confirmation après publication d’un commentaire. #}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success mt-6" role="status">
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+
+        <div class="tabs tabs-border mt-10">
+
+            {# Onglet Présentation. #}
+            <input
+                type="radio"
+                name="course-tabs"
+                class="tab"
+                aria-label="Présentation"
+                {% if not showComments %}checked{% endif %}
+            >
+
+            <div class="tab-content py-8">
+                <div class="card border border-base-300 bg-white">
+                    {% if course.image %}
+                        <figure>
+                            <img
+                                src="{{ asset('images/courses/' ~ course.image) }}"
+                                alt="{{ course.name }}"
+                                class="aspect-video max-h-96 w-full object-cover"
+                            >
+                        </figure>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h2 class="card-title">La formation en bref</h2>
+
+                        <dl class="mt-4 grid gap-6 sm:grid-cols-3">
+                            <div>
+                                <dt class="font-semibold">Niveau</dt>
+                                <dd class="mt-2">
+                                    <span
+                                        class="badge badge-secondary"
+                                        title="{{ course.level.prerequis }}"
+                                    >
+                                        {{ course.level.name }}
+                                    </span>
+                                </dd>
+                            </div>
+
+                            <div>
+                                <dt class="font-semibold">Durée</dt>
+                                <dd class="mt-2">{{ course.duration }}</dd>
+                            </div>
+
+                            <div>
+                                <dt class="font-semibold">Prix</dt>
+                                <dd class="mt-2">
+                                    {{ course.price|number_format(2, ',', ' ') }} €
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <p class="mt-6">
+                            <strong>Prérequis :</strong>
+                            {{ course.level.prerequis }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Onglet Programme. #}
+            <input
+                type="radio"
+                name="course-tabs"
+                class="tab"
+                aria-label="Programme"
+            >
+
+            <div class="tab-content py-8">
+                <h2 class="text-3xl">À propos de cette formation</h2>
+
+                <p class="mt-6 whitespace-pre-line">
+                    {{ course.fullDescription }}
+                </p>
+                {% if course.program %}
+                    <a
+                        href="{{ asset('files/programs/' ~ course.program) }}"
+                        class="btn btn-primary mt-6"
+                        download
+                    >
+                        Télécharger le programme PDF ↓
+                    </a>
+                {% endif %}
+            </div>
+
+            {# Onglet Commentaires. #}
+            <input
+                type="radio"
+                name="course-tabs"
+                class="tab"
+                aria-label="Commentaires"
+                {% if showComments %}checked{% endif %}
+            >
+
+            <div class="tab-content py-8">
+                <h2 class="text-3xl">Vos expériences</h2>
+
+                <div class="mt-6 space-y-4">
+                    {% for comment in comments %}
+                        <article class="card border border-base-300 bg-white">
+                            <div class="card-body">
+                                <h3 class="card-title">
+                                    {{ comment.user.firstName }}
+                                </h3>
+
+                                <p class="text-sm">
+                                    {{ comment.createdAt|date('d/m/Y') }}
+                                </p>
+
+                                <div
+                                    class="rating rating-sm"
+                                    role="img"
+                                    aria-label="Note : {{ comment.rating }} sur 5"
+                                >
+                                    {% for star in 1..5 %}
+                                        <div
+                                            class="mask mask-star-2 bg-primary"
+                                            aria-hidden="true"
+                                            {% if star == comment.rating %}aria-current="true"{% endif %}
+                                        ></div>
+                                    {% endfor %}
+                                </div>
+
+                                <p class="whitespace-pre-line">
+                                    {{ comment.content }}
+                                </p>
+                            </div>
+                        </article>
+                    {% else %}
+                        <p>
+                            Aucun commentaire pour cette formation pour le moment.
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="card mt-8 border border-base-300 bg-white">
+                    <div class="card-body">
+                        {% if not app.user %}
+                            <h3 class="card-title">Partage ton expérience</h3>
+
+                            <p>Connecte-toi pour noter cette formation.</p>
+
+                            <div class="card-actions mt-4">
+                                <a
+                                    href="{{ path('app_login') }}"
+                                    class="btn btn-primary"
+                                >
+                                    Se connecter
+                                </a>
+                            </div>
+
+                        {% elseif alreadyCommented %}
+                            <p>
+                                Tu as déjà laissé un commentaire
+                                pour cette formation.
+                            </p>
+
+                        {% else %}
+                            <h3 class="card-title">Ton avis compte</h3>
+
+                            {{ form_start(commentForm) }}
+                                {{ form_errors(commentForm) }}
+                                {{ form_widget(commentForm) }}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary mt-6"
+                                >
+                                    Publier mon commentaire
+                                </button>
+                            {{ form_end(commentForm) }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+{% endblock %}

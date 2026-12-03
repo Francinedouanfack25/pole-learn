@@ -1,0 +1,33 @@
+<header class="border-b border-base-300 bg-base-100">
+    <nav
+        aria-label="Navigation de l’administration"
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5"
+    >
+        <a href="{{ path('app_admin_courses') }}" class="brand text-2xl">
+            Pole Learn — Administration
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <a href="{{ path('app_admin_courses') }}" class="btn btn-ghost">
+                Formations
+            </a>
+            <a href="{{ path('app_admin_users') }}" class="btn btn-ghost">
+                Utilisateurs
+            </a>
+            <a href="{{ path('app_admin_comments') }}" class="btn btn-ghost">
+                Commentaires
+            </a>
+            <a href="{{ path('app_admin_news') }}" class="btn btn-ghost">
+                Actualités
+            </a>
+
+            <a href="{{ path('app_home') }}" class="btn btn-outline">
+                Voir le site →
+            </a>
+
+            <a href="{{ logout_path() }}" class="btn btn-primary">
+                Se déconnecter
+            </a>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil — Pole Learn{% endblock %}
+
+{% block body %}
+    <main class="mx-auto max-w-xl px-6 py-12">
+        <a href="{{ path('app_profile') }}" class="link link-hover">
+            ← Retour à mon profil
+        </a>
+
+        <h1 class="mt-8 text-4xl">Modifier mes informations</h1>
+
+        <div class="card mt-8 border border-base-300 bg-white">
+            <div class="card-body">
+                {{ form_start(form) }}
+                    {{ form_widget(form) }}
+
+                    <button type="submit" class="btn btn-primary mt-6">
+                        Enregistrer les modifications
+                    </button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </main>
+{% endblock %}

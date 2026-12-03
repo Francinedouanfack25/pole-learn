@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formations — Pole Learn{% endblock %}
+
+{% block body %}
+    <main>
+        <section class="bg-base-200 px-6 py-14">
+            <div class="mx-auto max-w-7xl">
+                <p class="text-sm font-semibold uppercase tracking-widest">
+                    Le catalogue
+                </p>
+
+                <h1 class="mt-4 text-4xl leading-tight md:text-5xl">
+                    À chaque envie, son mouvement.
+                </h1>
+
+                <p class="mt-6 max-w-2xl text-lg">
+                    Commencer, explorer, progresser :
+                    trouve une formation adaptée à ton niveau.
+                </p>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-6 py-12">
+            <h2 class="text-2xl">Nos disciplines</h2>
+
+            <ul class="mt-5 flex flex-wrap gap-3">
+                {% for category in categories %}
+                    <li>
+                        <span class="badge badge-secondary badge-lg">
+                            {{ category.name }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p class="mt-8 text-sm">
+                {{ courses|length }} formations à découvrir
+            </p>
+
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {% for course in courses %}
+                    <article class="card border border-base-300 bg-white">
+                        {% if course.image %}
+                            <figure>
+                                <img
+                                    src="{{ asset('images/courses/' ~ course.image) }}"
+                                    alt="{{ course.name }}"
+                                    class="aspect-video w-full object-cover"
+                                    loading="lazy"
+                                >
+                            </figure>
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge badge-secondary">
+                                    {{ course.category.name }}
+                                </span>
+
+                                <span class="badge badge-outline">
+                                    {{ course.level.name }}
+                                </span>
+                            </div>
+
+                            <h2 class="card-title mt-3">
+                                {{ course.name }}
+                            </h2>
+
+                            <p>{{ course.smallDescription }}</p>
+                            <div class="card-actions mt-4">
+                                <a
+                                    href="{{ path('app_course', {slug: course.slug}) }}"
+                                    class="btn btn-primary"
+                                >
+                                    Découvrir la formation →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+{% endblock %}

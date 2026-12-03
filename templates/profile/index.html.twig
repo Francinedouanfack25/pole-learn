@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil — Pole Learn{% endblock %}
+
+{% block body %}
+    <main class="mx-auto max-w-3xl px-6 py-12">
+        <p class="text-sm font-semibold uppercase tracking-widest">
+            Mon espace
+        </p>
+
+        <h1 class="mt-4 text-4xl">
+            Bonjour {{ app.user.firstName }}.
+        </h1>
+
+        <p class="mt-4">
+            Retrouve les informations de ton compte Pole Learn.
+        </p>
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success mt-6" role="status">
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+
+        <section class="card mt-8 border border-base-300 bg-white">
+            <div class="card-body">
+                <h2 class="card-title">Mes informations</h2>
+                {% if app.user.imageName %}
+                    <div class="avatar mt-4">
+                        <div class="w-24 rounded-full">
+                            <img
+                                src="{{ asset('images/avatars/' ~ app.user.imageName) }}"
+                                alt="Photo de profil de {{ app.user.firstName }}"
+                            >
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="avatar avatar-placeholder mt-4">
+                        <div class="w-24 rounded-full bg-base-200 text-base-content">
+                            <span class="text-2xl">
+                                {{ app.user.firstName|first|upper }}{{ app.user.lastName|first|upper }}
+                            </span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <dl class="mt-4 grid gap-6 sm:grid-cols-2">
+                    <div>
+                        <dt class="font-semibold">Prénom</dt>
+                        <dd class="mt-1">{{ app.user.firstName }}</dd>
+                    </div>
+
+                    <div>
+                        <dt class="font-semibold">Nom</dt>
+                        <dd class="mt-1">{{ app.user.lastName }}</dd>
+                    </div>
+
+                    <div>
+                        <dt class="font-semibold">Adresse e-mail</dt>
+                        <dd class="mt-1 wrap-break-words">
+                            {{ app.user.email }}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt class="font-semibold">Membre depuis le</dt>
+                        <dd class="mt-1">
+                            {{ app.user.createdAt|date('d/m/Y') }}
+                        </dd>
+                    </div>
+                </dl>
+                <div class="card-actions mt-6">
+                    <a href="{{ path('app_profile_edit') }}" class="btn btn-primary">
+                        Modifier mes informations
+                    </a>
+                    <a
+                        href="{{ path('app_profile_password') }}"
+                        class="btn btn-outline btn-primary"
+                    >
+                        Modifier mon mot de passe
+                    </a>
+                </div>
+            </div>
+        </section>
+        {% if hiddenComments is not empty %}
+            <section class="mt-10" aria-labelledby="hidden-comments-title">
+                <h2 id="hidden-comments-title" class="text-3xl">
+                    Mes commentaires masqués
+                </h2>
+
+                <p class="mt-4">
+                    Tu peux proposer une nouvelle version de ces commentaires.
+                    Un administrateur pourra ensuite les remettre en ligne.
+                </p>
+
+                <div class="mt-6 space-y-5">
+                    {% for comment in hiddenComments %}
+                        <article class="card border border-base-300 bg-base-100">
+                            <div class="card-body">
+                                <span class="badge badge-warning">
+                                    Masqué
+                                </span>
+
+                                <h3 class="card-title">
+                                    {{ comment.course.name }}
+                                </h3>
+
+                                <p class="whitespace-pre-line">{{ comment.content }}</p>
+
+                                <p class="text-sm">
+                                    Ta note : {{ comment.rating }}/5
+                                </p>
+
+                                <div class="card-actions mt-4">
+                                    <a
+                                        href="{{ path('app_profile_comment_rewrite', {id: comment.id}) }}"
+                                        class="btn btn-primary"
+                                    >
+                                        Reformuler mon commentaire
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </main>
+{% endblock %}

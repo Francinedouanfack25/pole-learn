@@ -1,0 +1,51 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvel utilisateur — Pole Learn{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-2xl">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-4xl">
+                Nouvel utilisateur
+            </h1>
+
+            <a href="{{ path('app_admin_users') }}" class="btn btn-ghost">
+                ← Retour aux utilisateurs
+            </a>
+        </div>
+
+        <div class="card border border-base-300 bg-base-100">
+            <div class="card-body">
+                <p class="mb-6">
+                    Le compte sera créé avec le rôle Membre et sera actif.
+                </p>
+
+                {{ form_start(form) }}
+
+                    {{ form_errors(form) }}
+
+                    <div class="space-y-5">
+                        {{ form_row(form.firstName) }}
+                        {{ form_row(form.lastName) }}
+                        {{ form_row(form.email) }}
+                        {{ form_row(form.plainPassword) }}
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <button type="submit" class="btn btn-primary">
+                            Créer le compte
+                        </button>
+
+                        <a
+                            href="{{ path('app_admin_users') }}"
+                            class="btn btn-outline"
+                        >
+                            Annuler
+                        </a>
+                    </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

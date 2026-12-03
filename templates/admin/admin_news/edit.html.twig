@@ -1,0 +1,45 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier une actualité — Pole Learn{% endblock %}
+
+{% block body %}
+    <section class="mx-auto max-w-3xl">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-4xl">Modifier une actualité</h1>
+
+            <a href="{{ path('app_admin_news') }}" class="btn btn-ghost">
+                ← Retour aux actualités
+            </a>
+        </div>
+
+        <div class="card border border-base-300 bg-base-100">
+            <div class="card-body">
+                {{ form_start(form) }}
+
+                    {{ form_errors(form) }}
+
+                    <div class="space-y-5">
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.content) }}
+                        {{ form_row(form.imageFile) }}
+                        {{ form_row(form.isPublished) }}
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer les modifications
+                    </button>
+
+                    <a
+                        href="{{ path('app_admin_news') }}"
+                        class="btn btn-outline"
+                    >
+                        Annuler
+                    </a>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}
